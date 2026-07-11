@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="E-Mechanik">
+  <rect width="32" height="32" rx="9" fill="#0B2034"/>
+  <path d="M8.5 24 21.2 11.3" fill="none" stroke="#F7FBFA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="8" cy="24.5" r="2.7" fill="#0B2034" stroke="#F7FBFA" stroke-width="2"/>
+  <path d="m20.5 6.8-3.2 3.2 5.2 5.2 3.2-3.2a6.2 6.2 0 0 0-5.2-5.2Z" fill="#0B2034" stroke="#F7FBFA" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m16 4.5-5 10.2h4.8l-2 12.8 8.3-15h-4.9l2.2-8Z" fill="#42D8B1" stroke="#0B2034" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

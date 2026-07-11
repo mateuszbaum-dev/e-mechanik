@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="mark-title mark-desc">
+  <title id="mark-title">Sygnet E-Mechanik</title>
+  <desc id="mark-desc">Błyskawica na tle klucza serwisowego.</desc>
+  <defs>
+    <linearGradient id="mark-accent" x1="18" y1="15" x2="63" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#61E7C2"/>
+      <stop offset="1" stop-color="#15A783"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="72" height="72" rx="22" fill="#0B2034"/>
+  <path d="M24 57.5 50.5 31" fill="none" stroke="#F7FBFA" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="23.5" cy="58" r="5.5" fill="none" stroke="#F7FBFA" stroke-width="4"/>
+  <path d="m48.5 20.5-6.7 6.7 10.9 10.9 6.7-6.7a12.8 12.8 0 0 0-10.9-10.9Z" fill="#0B2034" stroke="#F7FBFA" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m39.8 14.5-11 23h10.6l-4.5 27.8 18-32.8H42.2l5-18Z" fill="url(#mark-accent)" stroke="#0B2034" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

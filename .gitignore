@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# local data fallback
+/.data/
+
+# environment variables
+.env
+.env.local
+.env.*.local
+
+# test / tooling
+/coverage
+*.tsbuildinfo
+npm-debug.log*
+.vercel
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode

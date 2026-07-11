@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="placeholder-4-title placeholder-4-desc">
+  <title id="placeholder-4-title">Neutralna ilustracja mobilnego serwisu elektrycznego</title>
+  <desc id="placeholder-4-desc">Fikcyjny elektryczny samochód serwisowy przy miejskim garażu.</desc>
+  <defs>
+    <linearGradient id="p4-bg" x1="58" y1="32" x2="710" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F5FA"/>
+      <stop offset="1" stop-color="#EDF8F2"/>
+    </linearGradient>
+    <linearGradient id="p4-van" x1="141" y1="253" x2="584" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164057"/>
+      <stop offset="1" stop-color="#0A2639"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="36" fill="url(#p4-bg)"/>
+  <circle cx="664" cy="101" r="74" fill="#74E3C1" opacity=".22"/>
+  <path d="M0 401c173-45 312-28 434 10 122 38 244 41 366 3v106H0Z" fill="#D2E3E7"/>
+  <path d="M98 348V171l88-62h478l53 62v177" fill="#F9FCFB" stroke="#B7CBD3" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M186 109v83h478v-83" fill="#153B51"/>
+  <rect x="486" y="219" width="183" height="129" rx="8" fill="#DBE7EB" stroke="#9CB6C1" stroke-width="7"/>
+  <path d="M486 261h183M486 304h183" stroke="#9CB6C1" stroke-width="6"/>
+  <path d="M107 214h70M107 246h70M107 278h70" stroke="#8FAAB6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M127 375h454l-32-94c-6-18-23-30-42-30H316l-55-60h-92c-23 0-42 19-42 42Z" fill="url(#p4-van)" stroke="#081F31" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M173 209h78l39 42H173Z" fill="#C5E8E7"/>
+  <path d="M316 268h184c13 0 24 8 28 20l17 50H316Z" fill="#194A61"/>
+  <rect x="148" y="301" width="165" height="62" rx="15" fill="#F5FBF9"/>
+  <path d="m193 312-17 28h17l-7 15 25-29h-17l9-14Z" fill="#1EBB96"/>
+  <path d="M220 328h65M220 345h49" stroke="#173C51" stroke-width="7" stroke-linecap="round"/>
+  <path d="M142 339h61M501 339h55" stroke="#6FE2C0" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="211" cy="374" r="39" fill="#0B2034" stroke="#F9FCFB" stroke-width="11"/>
+  <circle cx="486" cy="374" r="39" fill="#0B2034" stroke="#F9FCFB" stroke-width="11"/>
+  <circle cx="211" cy="374" r="13" fill="#8BA6B2"/>
+  <circle cx="486" cy="374" r="13" fill="#8BA6B2"/>
+  <path d="M84 422h634" stroke="#91AAB5" stroke-width="9" stroke-linecap="round"/>
+  <rect x="303" y="127" width="243" height="46" rx="23" fill="#F7FCFA"/>
+  <path d="m333 138-10 17h10l-4 9 15-18h-10l6-8Z" fill="#1DBB95"/>
+  <path d="M359 150h154" stroke="#163A50" stroke-width="8" stroke-linecap="round"/>
+</svg>
