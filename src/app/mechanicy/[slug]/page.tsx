@@ -22,7 +22,10 @@ export default async function MechanicProfilePage({ params }: PageProps) {
   const { slug } = await params;
   const mechanic = await getMechanicBySlug(slug);
   if (!mechanic) notFound();
-  const slots = mechanic.availabilitySlots.filter((slot) => slot.status === "available" && new Date(slot.startsAt) > new Date()).slice(0, 8);
+  const slots = mechanic.availabilitySlots
+    .filter((slot) => slot.status === "available" && new Date(slot.startsAt) > new Date())
+    .sort((left, right) => left.startsAt.localeCompare(right.startsAt))
+    .slice(0, 8);
   const osmUrl = `https://www.openstreetmap.org/?mlat=${mechanic.location.latitude}&mlon=${mechanic.location.longitude}#map=13/${mechanic.location.latitude}/${mechanic.location.longitude}`;
 
   return (

@@ -784,9 +784,15 @@ grant select on public.specializations, public.vehicle_brands, public.services,
   public.estimate_rules, public.service_duration_rules, public.chat_questions
   to anon, authenticated;
 grant insert on public.mechanic_applications, public.contact_messages to anon, authenticated;
-grant select (id) on public.mechanic_applications to anon;
-grant select (id) on public.contact_messages to anon;
 grant select, insert, update, delete on all tables in schema public to authenticated;
+
+-- Server-only administrative routes use the service_role key. RLS is bypassed
+-- by that role, but explicit object privileges are still required when the
+-- project's "Automatically expose new tables" option is disabled.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select, update on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
 
 revoke execute on all functions in schema public from public, anon, authenticated;
 revoke all on function public.is_admin() from public;

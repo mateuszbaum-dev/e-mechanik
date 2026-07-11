@@ -54,8 +54,8 @@ export function AdminDashboard({ initialMechanics, initialBookings }: { initialM
   }
 
   async function saveSlot(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); begin(); const form = new FormData(event.currentTarget); const start = String(form.get("startsAt")); const end = String(form.get("endsAt"));
-    try { const [startDate, startTime] = start.split("T"); const [endDate, endTime] = end.split("T"); await api("/api/admin/slots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mechanicId: selectedMechanicId, startsAt: toWarsawDateTimeIso(startDate, startTime), endsAt: toWarsawDateTimeIso(endDate, endTime) }) }); await refreshMechanics(); event.currentTarget.reset(); done("Termin został dodany."); } catch (caught) { failed(caught); }
+    event.preventDefault(); begin(); const formElement = event.currentTarget; const form = new FormData(formElement); const start = String(form.get("startsAt")); const end = String(form.get("endsAt"));
+    try { const [startDate, startTime] = start.split("T"); const [endDate, endTime] = end.split("T"); await api("/api/admin/slots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mechanicId: selectedMechanicId, startsAt: toWarsawDateTimeIso(startDate, startTime), endsAt: toWarsawDateTimeIso(endDate, endTime) }) }); await refreshMechanics(); formElement.reset(); done("Termin został dodany."); } catch (caught) { failed(caught); }
   }
 
   async function deleteSlot(slotId: string) { if (!confirm("Usunąć ten wolny termin?")) return; begin(); try { await api(`/api/admin/slots?slotId=${encodeURIComponent(slotId)}`, { method: "DELETE" }); await refreshMechanics(); done("Termin został usunięty."); } catch (caught) { failed(caught); } }
@@ -63,9 +63,9 @@ export function AdminDashboard({ initialMechanics, initialBookings }: { initialM
   async function updateStatus(bookingId: string, status: BookingStatus) { begin(); try { await api("/api/admin/bookings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookingId, status }) }); setBookings((items) => items.map((item) => item.id === bookingId ? { ...item, status } : item)); await refreshMechanics(); done("Status rezerwacji został zmieniony."); } catch (caught) { failed(caught); } }
 
   async function saveService(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); begin(); const form = new FormData(event.currentTarget);
+    event.preventDefault(); begin(); const formElement = event.currentTarget; const form = new FormData(formElement);
     const payload = { mechanicId: selectedMechanicId, name: form.get("name"), slug: form.get("slug"), category: form.get("category"), description: form.get("description"), priceMinGross: form.get("priceMinGross"), priceMaxGross: form.get("priceMaxGross"), standardDurationMinutes: form.get("standardDurationMinutes"), additionalDiagnosticMinutes: form.get("additionalDiagnosticMinutes"), partsLeadTimeMinDays: null, partsLeadTimeMaxDays: null, requiresInitialDiagnosis: form.get("requiresInitialDiagnosis") === "on" };
-    try { await api("/api/admin/services", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); await refreshMechanics(); event.currentTarget.reset(); done("Usługa została dodana."); } catch (caught) { failed(caught); }
+    try { await api("/api/admin/services", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); await refreshMechanics(); formElement.reset(); done("Usługa została dodana."); } catch (caught) { failed(caught); }
   }
 
   async function deleteService(service: MechanicService) { if (!selectedMechanic || !confirm(`Usunąć usługę „${service.name}”?`)) return; begin(); try { await api(`/api/admin/services?mechanicId=${encodeURIComponent(selectedMechanic.id)}&serviceId=${encodeURIComponent(service.id)}`, { method: "DELETE" }); await refreshMechanics(); done("Usługa została usunięta."); } catch (caught) { failed(caught); } }

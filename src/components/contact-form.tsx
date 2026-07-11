@@ -15,13 +15,14 @@ export function ContactForm() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setLoading(true); setError(""); setErrors({});
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = { name: form.get("name"), email: form.get("email"), subject: form.get("subject"), message: form.get("message"), privacyAccepted: form.get("privacyAccepted") === "on", website: form.get("website") };
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await response.json();
       if (!response.ok) { setErrors(data.fieldErrors ?? {}); throw new Error(data.error || "Nie udało się wysłać wiadomości."); }
-      setSuccess(true); event.currentTarget.reset();
+      setSuccess(true); formElement.reset();
     } catch (caught) { setError(caught instanceof Error ? caught.message : "Nie udało się wysłać wiadomości."); }
     finally { setLoading(false); }
   }

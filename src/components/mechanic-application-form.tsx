@@ -16,7 +16,8 @@ export function MechanicApplicationForm() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true); setError(""); setErrors({});
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       serviceName: form.get("serviceName"), contactName: form.get("contactName"), email: form.get("email"), phone: form.get("phone"), city: form.get("city"),
       specializations: form.get("specializations"), yearsExperience: form.get("yearsExperience"), message: form.get("message"),
@@ -27,7 +28,7 @@ export function MechanicApplicationForm() {
       const data = await response.json();
       if (!response.ok) { setErrors(data.fieldErrors ?? {}); throw new Error(data.error || "Nie udało się wysłać zgłoszenia."); }
       setSuccess(true);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (caught) { setError(caught instanceof Error ? caught.message : "Nie udało się wysłać zgłoszenia."); }
     finally { setLoading(false); }
   }

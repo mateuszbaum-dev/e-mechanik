@@ -2,6 +2,13 @@
 
 Kompletne MVP platformy do wyszukiwania serwisów samochodów elektrycznych, porównywania ich oferty i rezerwowania wolnych terminów. Aplikacja jest przygotowana pod dalszy rozwój o konta, płatności, opinie, wstępne wyceny i Easy Chat.
 
+## Działająca wersja
+
+- produkcja: [https://e-mechanik.vercel.app](https://e-mechanik.vercel.app)
+- hosting: Vercel Hobby;
+- baza i API: Supabase Free, projekt `E-Mechanik` w regionie europejskim;
+- dane: 8 fikcyjnych serwisów, 32 oferty i 48 przyszłych terminów.
+
 > Wszystkie serwisy, adresy, telefony i e-maile w danych demonstracyjnych są fikcyjne. Robocze dokumenty prawne wymagają weryfikacji przez osobę znającą polskie prawo przed komercyjnym uruchomieniem.
 
 ## Co działa w MVP

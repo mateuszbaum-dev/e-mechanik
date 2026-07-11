@@ -204,8 +204,8 @@ function mapSupabaseMechanic(rowValue: unknown): Mechanic {
       return {
         dayOfWeek: numberValue(hour.day_of_week, 1) as 1,
         dayLabel: textValue(hour.day_label),
-        opensAt: textValue(hour.opens_at) || null,
-        closesAt: textValue(hour.closes_at) || null,
+        opensAt: textValue(hour.opens_at).slice(0, 5) || null,
+        closesAt: textValue(hour.closes_at).slice(0, 5) || null,
         isClosed: Boolean(hour.is_closed),
       };
     }),
