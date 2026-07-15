@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { RepositoryError } from "@/lib/repository";
 
-export function jsonError(error: unknown, fallback = "Nie udało się wykonać operacji.") {
+export function jsonError(error: unknown, fallback = "The operation could not be completed.") {
   if (error instanceof ZodError) {
     return NextResponse.json(
-      { error: "Sprawdź poprawność formularza.", fieldErrors: error.flatten().fieldErrors },
+      { error: "Please check the form for errors.", fieldErrors: error.flatten().fieldErrors },
       { status: 422 },
     );
   }

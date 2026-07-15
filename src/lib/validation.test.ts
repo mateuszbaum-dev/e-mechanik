@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { bookingSchema, contactSchema } from "@/lib/validation";
 
-describe("walidacja formularzy", () => {
-  it("odrzuca rezerwację bez zgód i z niepoprawnym e-mailem", () => {
+describe("form validation", () => {
+  it("rejects a booking without consent and with an invalid email address", () => {
     const result = bookingSchema.safeParse({
       mechanicId: "m1", slotId: "s1", serviceId: "u1", customerName: "Jan Kowalski",
-      customerEmail: "błędny", customerPhone: "123456789", vehicleBrand: "Tesla",
-      vehicleModel: "3", vehicleYear: 2022, problemDescription: "Opis problemu auta",
+      customerEmail: "invalid", customerPhone: "123456789", vehicleBrand: "Tesla",
+      vehicleModel: "3", vehicleYear: 2022, problemDescription: "Vehicle issue description",
       privacyAccepted: false, termsAccepted: false, website: "",
     });
     expect(result.success).toBe(false);
@@ -16,8 +16,8 @@ describe("walidacja formularzy", () => {
     }
   });
 
-  it("odrzuca wypełnione pole-pułapkę antyspamową", () => {
-    const result = contactSchema.safeParse({ name: "Jan", email: "jan@example.com", subject: "Pytanie", message: "To jest poprawna wiadomość.", privacyAccepted: true, website: "spam.example" });
+  it("rejects a filled anti-spam honeypot field", () => {
+    const result = contactSchema.safeParse({ name: "John", email: "john@example.com", subject: "Question", message: "This is a valid message.", privacyAccepted: true, website: "spam.example" });
     expect(result.success).toBe(false);
   });
 });

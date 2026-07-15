@@ -9,21 +9,21 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return NextResponse.json({ error: "Nieprawidłowe źródło żądania." }, { status: 403 });
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   const rate = checkRateLimit(`admin-login:${getRequestIp(request)}`, 6, 15 * 60_000);
-  if (!rate.ok) return NextResponse.json({ error: "Zbyt wiele prób logowania. Spróbuj później." }, { status: 429 });
+  if (!rate.ok) return NextResponse.json({ error: "Too many sign-in attempts. Try again later." }, { status: 429 });
   try {
     const input = loginSchema.parse(await request.json());
-    if (!verifyAdminCredentials(input.email, input.password)) return NextResponse.json({ error: "Nieprawidłowy e-mail lub hasło." }, { status: 401 });
+    if (!verifyAdminCredentials(input.email, input.password)) return NextResponse.json({ error: "Invalid email address or password." }, { status: 401 });
     await createAdminSession(input.email);
     return NextResponse.json({ success: true });
   } catch (error) {
-    return jsonError(error, "Nie udało się zalogować.");
+    return jsonError(error, "We could not sign you in.");
   }
 }
 
 export async function DELETE(request: Request) {
-  if (!sameOrigin(request)) return NextResponse.json({ error: "Nieprawidłowe źródło żądania." }, { status: 403 });
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   await clearAdminSession();
   return NextResponse.json({ success: true });
 }

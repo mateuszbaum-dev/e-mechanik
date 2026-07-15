@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="mark-title mark-desc">
   <title id="mark-title">Sygnet E-Mechanik</title>
-  <desc id="mark-desc">Błyskawica na tle klucza serwisowego.</desc>
+  <desc id="mark-desc">A lightning bolt over a service wrench.</desc>
   <defs>
     <linearGradient id="mark-accent" x1="18" y1="15" x2="63" y2="66" gradientUnits="userSpaceOnUse">
       <stop stop-color="#61E7C2"/>

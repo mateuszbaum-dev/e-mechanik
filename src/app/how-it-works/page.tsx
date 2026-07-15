@@ -13,65 +13,65 @@ import {
 import { ButtonLink, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Jak działa E-Mechanik",
+  title: "How E-Mechanik works",
   description:
-    "Dowiedz się, jak wyszukać serwis samochodu elektrycznego, porównać ofertę i bezpiecznie zarezerwować wolny termin online.",
-  alternates: { canonical: "/jak-to-dziala" },
+    "Learn how to find an electric vehicle service center, compare offers and securely book an available appointment online.",
+  alternates: { canonical: "/how-it-works" },
 };
 
 const steps = [
   {
     icon: Search,
     number: "01",
-    title: "Określ, czego potrzebujesz",
+    title: "Tell us what you need",
     description:
-      "Wpisz miasto lub kod pocztowy, wybierz markę samochodu, rodzaj usługi oraz dogodny termin. Możesz też jednorazowo udostępnić lokalizację przeglądarce.",
+      "Enter a city or postcode, choose the vehicle brand, service type and preferred date. You can also share your location with the browser once.",
   },
   {
     icon: ClipboardCheck,
     number: "02",
-    title: "Porównaj serwisy",
+    title: "Compare service centers",
     description:
-      "Sprawdź specjalizacje, obsługiwane marki, doświadczenie, orientacyjne koszty, czas usługi i najbliższe wolne terminy.",
+      "Review expertise, supported brands, experience, estimated costs, service duration and the next available appointments.",
   },
   {
     icon: CalendarCheck2,
     number: "03",
-    title: "Zarezerwuj termin",
+    title: "Book an appointment",
     description:
-      "Wybierz usługę i godzinę, podaj dane kontaktowe oraz podstawowe informacje o pojeździe. Po zapisaniu otrzymasz numer rezerwacji.",
+      "Choose a service and time, then enter your contact details and basic vehicle information. You will receive a booking number after saving.",
   },
 ];
 
 const comparisonPoints = [
-  "lokalizacja i odległość od Twojej pozycji",
-  "specjalizacje oraz obsługiwane marki EV",
-  "zakres usług i wymaganie wcześniejszej diagnostyki",
-  "orientacyjny przedział cenowy i przewidywany czas",
-  "najbliższe dostępne terminy w strefie Europe/Warsaw",
-  "lata doświadczenia i udogodnienia serwisu",
+  "location and distance from your position",
+  "EV expertise and supported brands",
+  "service range and initial diagnostic requirements",
+  "estimated price range and expected duration",
+  "next available appointments in the Europe/Warsaw time zone",
+  "years of experience and service center amenities",
 ];
 
 const faq = [
   {
-    question: "Czy udostępnienie lokalizacji jest obowiązkowe?",
+    question: "Do I have to share my location?",
     answer:
-      "Nie. Możesz wyszukiwać po mieście lub kodzie pocztowym. Jeżeli wyrazisz zgodę na geolokalizację, współrzędne są używane w przeglądarce wyłącznie do obliczenia przybliżonej odległości.",
+      "No. You can search by city or postcode. If you allow geolocation, the coordinates are used in your browser only to calculate approximate distances.",
   },
   {
-    question: "Czy rezerwacja jest od razu potwierdzona przez serwis?",
+    question: "Is the booking confirmed by the service center immediately?",
     answer:
-      "Po wysłaniu formularza termin zostaje zajęty, a rezerwacja otrzymuje status „nowa”. Serwis lub operator może następnie zmienić status na „potwierdzona”, „zakończona” albo „anulowana”.",
+      "After you submit the form, the appointment is reserved and the booking receives the “new” status. The service center or operator can then change it to “confirmed”, “completed” or “cancelled”.",
   },
   {
-    question: "Czy podane ceny są ostateczne?",
+    question: "Are the listed prices final?",
     answer:
-      "Nie. W MVP przedziały cenowe mają charakter orientacyjny. Końcowy koszt może zależeć od diagnozy, wersji pojazdu, zakresu prac i dostępności części.",
+      "No. Price ranges in the MVP are estimates. The final cost may depend on the diagnosis, vehicle version, scope of work and parts availability.",
   },
   {
-    question: "Czy prezentowane opinie są prawdziwe?",
+    question: "Are the displayed reviews genuine?",
     answer:
-      "W wersji demonstracyjnej nie publikujemy opinii ani ocen. Moduł pojawi się dopiero po wdrożeniu kont i mechanizmu weryfikacji klientów.",
+      "The demo does not publish reviews or ratings. This module will appear only after customer accounts and verification are implemented.",
   },
 ];
 
@@ -81,20 +81,20 @@ export default function HowItWorksPage() {
       <header className="page-hero">
         <div className="container-shell py-14 sm:py-20">
           <p className="text-sm font-extrabold uppercase tracking-[.18em] text-forest/65">
-            Prosta droga do serwisu EV
+            A simple route to EV servicing
           </p>
           <h1 className="mt-3 max-w-4xl text-balance text-4xl font-extrabold tracking-[-.045em] sm:text-6xl">
-            Od wyszukania serwisu do rezerwacji w kilku minutach
+            From search to booking in just a few minutes
           </h1>
           <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-muted">
-            E-Mechanik porządkuje najważniejsze informacje o serwisach samochodów elektrycznych i pozwala wybrać wolny termin bez telefonicznej kolejki.
+            E-Mechanik organizes the essential information about electric vehicle service centers and lets you choose an available appointment without waiting on the phone.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/mechanicy">
-              Znajdź mechanika <ArrowRight className="ml-2" size={17} aria-hidden="true" />
+            <ButtonLink href="/mechanics">
+              Find a mechanic <ArrowRight className="ml-2" size={17} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/dla-mechanikow" variant="secondary">
-              Zgłoś swój serwis
+            <ButtonLink href="/for-mechanics" variant="secondary">
+              Submit your service center
             </ButtonLink>
           </div>
         </div>
@@ -103,9 +103,9 @@ export default function HowItWorksPage() {
       <section className="container-shell py-16 sm:py-24" aria-labelledby="steps-heading">
         <div id="steps-heading">
           <SectionHeading
-            eyebrow="Trzy kroki"
-            title="Jak przebiega rezerwacja"
-            description="Każdy etap pokazuje tylko informacje potrzebne do podjęcia decyzji i zapisania terminu."
+            eyebrow="Three steps"
+            title="How booking works"
+            description="Each step shows only the information needed to make a decision and book an appointment."
             align="center"
           />
         </div>
@@ -131,12 +131,12 @@ export default function HowItWorksPage() {
         <div className="container-shell grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
           <div>
             <SectionHeading
-              eyebrow="Świadomy wybór"
-              title="Informacje, które możesz porównać"
-              description="Profile mają wspólną strukturę, dlatego łatwiej ocenić, który serwis odpowiada potrzebom Twojego samochodu."
+              eyebrow="An informed choice"
+              title="Information you can compare"
+              description="Profiles share a common structure, making it easier to decide which service center fits your vehicle's needs."
             />
-            <ButtonLink className="mt-7" href="/mechanicy" variant="secondary">
-              Przejdź do wyszukiwarki
+            <ButtonLink className="mt-7" href="/mechanics" variant="secondary">
+              Open search
             </ButtonLink>
           </div>
           <ul className="surface-card grid gap-3 p-6 sm:grid-cols-2 sm:p-8">
@@ -153,38 +153,38 @@ export default function HowItWorksPage() {
       <section className="container-shell py-16 sm:py-24" aria-labelledby="details-heading">
         <div id="details-heading">
           <SectionHeading
-            eyebrow="Przejrzyste zasady"
-            title="Co dzieje się za kulisami"
-            description="MVP został zaprojektowany tak, aby ograniczyć zbędne kroki i chronić termin przed podwójną rezerwacją."
+            eyebrow="Clear rules"
+            title="What happens behind the scenes"
+            description="The MVP reduces unnecessary steps and protects appointments from double booking."
           />
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <article className="surface-card p-7">
             <LocateFixed className="text-forest" aria-hidden="true" />
-            <h2 className="mt-5 text-xl font-extrabold">Odległość bez płatnej mapy</h2>
+            <h2 className="mt-5 text-xl font-extrabold">Distance without a paid map</h2>
             <p className="mt-3 leading-7 text-muted">
-              Za Twoją zgodą przeglądarka pobiera bieżącą pozycję, a aplikacja lokalnie oblicza odległość w linii prostej od serwisów. Możesz zawsze pozostać przy ręcznym wyborze miasta.
+              With your permission, the browser gets your current position and the application calculates straight-line distances to service centers locally. You can always choose a city manually instead.
             </p>
           </article>
           <article className="surface-card p-7">
             <ShieldCheck className="text-forest" aria-hidden="true" />
-            <h2 className="mt-5 text-xl font-extrabold">Jeden termin, jedna rezerwacja</h2>
+            <h2 className="mt-5 text-xl font-extrabold">One appointment, one booking</h2>
             <p className="mt-3 leading-7 text-muted">
-              Zapis wizyty i zajęcie terminu odbywają się razem. Jeżeli inna osoba była szybsza, aplikacja nie utworzy drugiej rezerwacji i poprosi o wybór innej godziny.
+              Saving a booking and reserving its appointment happen together. If someone else was faster, the application will not create a duplicate and will ask you to choose another time.
             </p>
           </article>
           <article className="surface-card p-7">
             <CarFront className="text-forest" aria-hidden="true" />
-            <h2 className="mt-5 text-xl font-extrabold">Dane potrzebne serwisowi</h2>
+            <h2 className="mt-5 text-xl font-extrabold">Details the service center needs</h2>
             <p className="mt-3 leading-7 text-muted">
-              Formularz zbiera dane kontaktowe, markę, model i rok produkcji pojazdu oraz krótki opis problemu. Numer rejestracyjny pozostaje opcjonalny.
+              The form collects contact details, vehicle brand, model and year, plus a brief issue description. The registration number remains optional.
             </p>
           </article>
           <article className="surface-card p-7">
             <Wrench className="text-forest" aria-hidden="true" />
-            <h2 className="mt-5 text-xl font-extrabold">Serwis zarządza dostępnością</h2>
+            <h2 className="mt-5 text-xl font-extrabold">Service centers manage availability</h2>
             <p className="mt-3 leading-7 text-muted">
-              Uprawniony administrator może dodawać serwisy i wolne terminy, edytować profile oraz obsługiwać statusy rezerwacji bez zmiany kodu aplikacji.
+              An authorized administrator can add service centers and appointments, edit profiles and manage booking statuses without changing application code.
             </p>
           </article>
         </div>
@@ -196,10 +196,10 @@ export default function HowItWorksPage() {
             <ShieldCheck className="mt-1 shrink-0 text-amber-800" aria-hidden="true" />
             <div>
               <h2 id="demo-heading" className="text-xl font-extrabold text-amber-950">
-                Ważna informacja o wersji demonstracyjnej
+                Important demo notice
               </h2>
               <p className="mt-2 max-w-4xl leading-7 text-amber-950/80">
-                Wszystkie serwisy i dane kontaktowe prezentowane w trybie demo są fikcyjne. Nie wysyłaj prawdziwych danych wrażliwych ani informacji o rzeczywistych usterkach, dopóki operator nie skonfiguruje produkcyjnej bazy danych i nie opublikuje zweryfikowanych profili.
+                All service centers and contact details shown in demo mode are fictional. Do not submit real sensitive data or details of actual faults until the operator configures a production database and publishes verified profiles.
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function HowItWorksPage() {
       <section className="bg-cloud py-16 sm:py-20" aria-labelledby="faq-heading">
         <div className="container-shell max-w-4xl">
           <h2 id="faq-heading" className="text-3xl font-extrabold tracking-[-.035em] sm:text-4xl">
-            Najczęstsze pytania
+            Frequently asked questions
           </h2>
           <div className="mt-8 space-y-4">
             {faq.map((item) => (
@@ -227,13 +227,13 @@ export default function HowItWorksPage() {
       <section className="container-shell py-16 text-center sm:py-24" aria-labelledby="cta-heading">
         <CalendarCheck2 className="mx-auto text-forest" size={36} aria-hidden="true" />
         <h2 id="cta-heading" className="mx-auto mt-5 max-w-2xl text-balance text-3xl font-extrabold tracking-[-.035em] sm:text-4xl">
-          Sprawdź dostępne serwisy i wybierz dogodny termin
+          View available service centers and choose a convenient appointment
         </h2>
         <p className="mx-auto mt-4 max-w-xl leading-7 text-muted">
-          Wyszukiwarka działa bez zakładania konta i pozwala od razu zobaczyć dostępność.
+          Search works without an account and shows availability immediately.
         </p>
-        <ButtonLink className="mt-7" href="/mechanicy">
-          Rozpocznij wyszukiwanie <ArrowRight className="ml-2" size={17} aria-hidden="true" />
+        <ButtonLink className="mt-7" href="/mechanics">
+          Start searching <ArrowRight className="ml-2" size={17} aria-hidden="true" />
         </ButtonLink>
       </section>
     </>

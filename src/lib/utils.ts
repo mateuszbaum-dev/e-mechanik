@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatDateTime(value: string | Date) {
   const date = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("pl-PL", {
+  return new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Europe/Warsaw",
@@ -15,7 +15,7 @@ export function formatDateTime(value: string | Date) {
 
 export function formatDate(value: string | Date) {
   const date = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("pl-PL", {
+  return new Intl.DateTimeFormat("en-GB", {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -24,7 +24,7 @@ export function formatDate(value: string | Date) {
 }
 
 export function formatCurrency(value: number) {
-  return new Intl.NumberFormat("pl-PL", {
+  return new Intl.NumberFormat("en-GB", {
     style: "currency",
     currency: "PLN",
     maximumFractionDigits: 0,

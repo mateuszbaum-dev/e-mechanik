@@ -23,14 +23,14 @@ begin
   from public.create_booking(
     v_slot_id,
     null,
-    'Test Rezerwacji',
+    'Booking Test',
     'booking-test@example.com',
     '+48 000 000 999',
-    'Testowa marka',
-    'Testowy model',
+    'Test brand',
+    'Test model',
     2024,
     null,
-    'Kontrolny opis problemu',
+    'Test issue description',
     true,
     true
   ) created;
@@ -59,14 +59,14 @@ begin
     perform public.create_booking(
       v_slot_id,
       null,
-      'Drugi Test',
+      'Second Test',
       'second-booking-test@example.com',
       '+48 000 000 998',
-      'Testowa marka',
-      'Testowy model',
+      'Test brand',
+      'Test model',
       2024,
       null,
-      'Próba podwójnej rezerwacji',
+      'Double-booking attempt',
       true,
       true
     );

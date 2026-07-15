@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  redirects: async () => [
+    { source: "/mechanicy", destination: "/mechanics", permanent: true },
+    { source: "/mechanicy/:slug", destination: "/mechanics/:slug", permanent: true },
+    { source: "/jak-to-dziala", destination: "/how-it-works", permanent: true },
+    { source: "/dla-mechanikow", destination: "/for-mechanics", permanent: true },
+    { source: "/kontakt", destination: "/contact", permanent: true },
+    { source: "/polityka-prywatnosci", destination: "/privacy-policy", permanent: true },
+    { source: "/regulamin", destination: "/terms", permanent: true },
+    { source: "/rezerwacja/:mechanicId", destination: "/booking/:mechanicId", permanent: true },
+  ],
   headers: async () => [
     {
       source: "/(.*)",
