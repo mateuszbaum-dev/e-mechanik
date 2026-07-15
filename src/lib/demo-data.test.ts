@@ -7,8 +7,8 @@ import {
   searchMechanics,
 } from "@/lib/demo-data";
 
-describe("katalog mechaników", () => {
-  it("zawiera osiem unikalnych, fikcyjnych serwisów z wolnymi terminami", () => {
+describe("mechanic catalog", () => {
+  it("contains eight unique fictional service centers with available appointments", () => {
     expect(demoMechanics).toHaveLength(8);
     expect(new Set(demoMechanics.map((mechanic) => mechanic.slug)).size).toBe(8);
     for (const mechanic of demoMechanics) {
@@ -18,7 +18,7 @@ describe("katalog mechaników", () => {
     }
   });
 
-  it("filtruje po mieście, marce i doświadczeniu", () => {
+  it("filters by city, brand and experience", () => {
     const result = filterMechanics(demoMechanics, {
       city: "Warszawa",
       vehicleBrand: "Tesla",
@@ -29,7 +29,7 @@ describe("katalog mechaników", () => {
     expect(result.every((mechanic) => mechanic.vehicleBrands.includes("Tesla"))).toBe(true);
   });
 
-  it("oblicza odległość i sortuje najbliższy serwis jako pierwszy", () => {
+  it("calculates distance and sorts the nearest service center first", () => {
     const warsaw = { latitude: 52.2297, longitude: 21.0122 };
     const results = searchMechanics({ userCoordinates: warsaw }, "distance", demoMechanics);
     expect(results[0].distanceKm).not.toBeNull();

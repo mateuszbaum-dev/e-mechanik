@@ -115,7 +115,7 @@ create index mechanics_owner_profile_idx on public.mechanics (owner_profile_id) 
 create table public.mechanic_locations (
   id uuid primary key default gen_random_uuid(),
   mechanic_id uuid not null references public.mechanics(id) on delete cascade,
-  label text not null default 'Siedziba główna',
+  label text not null default 'Main location',
   address_line_1 text not null,
   address_line_2 text,
   postal_code text not null,

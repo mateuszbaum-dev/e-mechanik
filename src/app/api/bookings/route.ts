@@ -9,7 +9,7 @@ import { sendBookingConfirmation } from "@/lib/email";
 export async function POST(request: Request) {
   const rate = checkRateLimit(`booking:${getRequestIp(request)}`, 5, 10 * 60_000);
   if (!rate.ok) {
-    return NextResponse.json({ error: "Zbyt wiele prób. Spróbuj ponownie za kilka minut." }, { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } });
+    return NextResponse.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } });
   }
   try {
     const input = bookingSchema.parse(await request.json());
@@ -20,17 +20,17 @@ export async function POST(request: Request) {
       const email = await sendBookingConfirmation({
         to: input.customerEmail,
         customerName: input.customerName,
-        mechanicName: mechanic?.name ?? "wybrany serwis",
+        mechanicName: mechanic?.name ?? "the selected service center",
         bookingNumber: result.bookingNumber,
         scheduledStart: result.scheduledStart,
       });
       emailNotification = email.status;
     } catch (emailError) {
-      console.error("Nie udało się wysłać potwierdzenia rezerwacji:", emailError);
+      console.error("The booking confirmation could not be sent:", emailError);
       emailNotification = "failed";
     }
     return NextResponse.json({ success: true, booking: result, emailNotification }, { status: 201 });
   } catch (error) {
-    return jsonError(error, "Nie udało się utworzyć rezerwacji.");
+    return jsonError(error, "The booking could not be created.");
   }
 }

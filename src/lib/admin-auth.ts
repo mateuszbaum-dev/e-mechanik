@@ -33,7 +33,7 @@ export function verifyAdminCredentials(email: string, password: string) {
 
 export async function createAdminSession(email: string) {
   const secret = getSecret();
-  if (!secret) throw new Error("Panel administracyjny nie został skonfigurowany.");
+  if (!secret) throw new Error("The admin panel has not been configured.");
   const expires = Math.floor(Date.now() / 1000) + SESSION_AGE_SECONDS;
   const payload = Buffer.from(JSON.stringify({ email, expires })).toString("base64url");
   const token = `${payload}.${sign(payload, secret)}`;

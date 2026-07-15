@@ -1,45 +1,45 @@
 import { z } from "zod";
 
-const emptyHoneypot = z.string().max(0, "Wykryto nieprawidłowe zgłoszenie.").optional().default("");
-const phone = z.string().trim().min(7, "Podaj poprawny numer telefonu.").max(24, "Numer telefonu jest zbyt długi.");
-const email = z.string().trim().email("Podaj poprawny adres e-mail.").max(160);
+const emptyHoneypot = z.string().max(0, "An invalid submission was detected.").optional().default("");
+const phone = z.string().trim().min(7, "Enter a valid phone number.").max(24, "The phone number is too long.");
+const email = z.string().trim().email("Enter a valid email address.").max(160);
 
 export const bookingSchema = z.object({
   mechanicId: z.string().trim().min(1),
-  slotId: z.string().trim().min(1, "Wybierz termin wizyty."),
-  serviceId: z.string().trim().min(1, "Wybierz usługę."),
-  customerName: z.string().trim().min(3, "Podaj imię i nazwisko.").max(120),
+  slotId: z.string().trim().min(1, "Choose an appointment time."),
+  serviceId: z.string().trim().min(1, "Choose a service."),
+  customerName: z.string().trim().min(3, "Enter your full name.").max(120),
   customerEmail: email,
   customerPhone: phone,
-  vehicleBrand: z.string().trim().min(1, "Podaj markę samochodu.").max(80),
-  vehicleModel: z.string().trim().min(1, "Podaj model samochodu.").max(80),
+  vehicleBrand: z.string().trim().min(1, "Enter the vehicle brand.").max(80),
+  vehicleModel: z.string().trim().min(1, "Enter the vehicle model.").max(80),
   vehicleYear: z.coerce.number().int().min(1990).max(new Date().getFullYear() + 1),
   registrationNumber: z.string().trim().max(20).optional().default(""),
-  problemDescription: z.string().trim().min(10, "Opisz problem w co najmniej 10 znakach.").max(2000),
-  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Zgoda na przetwarzanie danych jest wymagana." }) }),
-  termsAccepted: z.literal(true, { errorMap: () => ({ message: "Akceptacja regulaminu jest wymagana." }) }),
+  problemDescription: z.string().trim().min(10, "Describe the issue in at least 10 characters.").max(2000),
+  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Consent to data processing is required." }) }),
+  termsAccepted: z.literal(true, { errorMap: () => ({ message: "You must accept the terms of service." }) }),
   website: emptyHoneypot,
 });
 
 export const mechanicApplicationSchema = z.object({
-  serviceName: z.string().trim().min(2, "Podaj nazwę serwisu.").max(160),
-  contactName: z.string().trim().min(3, "Podaj imię i nazwisko.").max(120),
+  serviceName: z.string().trim().min(2, "Enter the service center name.").max(160),
+  contactName: z.string().trim().min(3, "Enter the contact person's full name.").max(120),
   email,
   phone,
-  city: z.string().trim().min(2, "Podaj miasto.").max(100),
-  specializations: z.string().trim().min(3, "Podaj przynajmniej jedną specjalizację.").max(500),
+  city: z.string().trim().min(2, "Enter a city.").max(100),
+  specializations: z.string().trim().min(3, "Enter at least one area of expertise.").max(500),
   yearsExperience: z.coerce.number().int().min(0).max(80),
-  message: z.string().trim().min(10, "Napisz kilka słów o serwisie.").max(2000),
-  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Zgoda na przetwarzanie danych jest wymagana." }) }),
+  message: z.string().trim().min(10, "Tell us a little about the service center.").max(2000),
+  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Consent to data processing is required." }) }),
   website: emptyHoneypot,
 });
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Podaj imię.").max(120),
+  name: z.string().trim().min(2, "Enter your name.").max(120),
   email,
-  subject: z.string().trim().min(3, "Podaj temat wiadomości.").max(160),
-  message: z.string().trim().min(10, "Wiadomość musi mieć co najmniej 10 znaków.").max(3000),
-  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Zgoda na przetwarzanie danych jest wymagana." }) }),
+  subject: z.string().trim().min(3, "Enter a message subject.").max(160),
+  message: z.string().trim().min(10, "The message must be at least 10 characters long.").max(3000),
+  privacyAccepted: z.literal(true, { errorMap: () => ({ message: "Consent to data processing is required." }) }),
   website: emptyHoneypot,
 });
 
@@ -51,11 +51,11 @@ export const loginSchema = z.object({
 export const adminMechanicSchema = z.object({
   id: z.string().trim().optional(),
   name: z.string().trim().min(2).max(160),
-  slug: z.string().trim().regex(/^[a-z0-9-]+$/, "Slug może zawierać małe litery, cyfry i myślniki."),
+  slug: z.string().trim().regex(/^[a-z0-9-]+$/, "A slug may only contain lowercase letters, numbers and hyphens."),
   shortDescription: z.string().trim().min(10).max(280),
   description: z.string().trim().min(20).max(3000),
   city: z.string().trim().min(2).max(100),
-  postalCode: z.string().trim().regex(/^\d{2}-\d{3}$/, "Użyj formatu 00-000."),
+  postalCode: z.string().trim().regex(/^\d{2}-\d{3}$/, "Use the 00-000 format."),
   addressLine1: z.string().trim().min(3).max(180),
   voivodeship: z.string().trim().min(3).max(80),
   latitude: z.coerce.number().min(-90).max(90),
@@ -73,7 +73,7 @@ export const adminServiceSchema = z.object({
   id: z.string().trim().optional(),
   mechanicId: z.string().trim().min(1),
   name: z.string().trim().min(2).max(160),
-  slug: z.string().trim().regex(/^[a-z0-9-]+$/, "Slug może zawierać małe litery, cyfry i myślniki."),
+  slug: z.string().trim().regex(/^[a-z0-9-]+$/, "A slug may only contain lowercase letters, numbers and hyphens."),
   category: z.enum(["diagnostics", "battery", "charging", "electrical", "drivetrain", "climate", "maintenance", "software", "inspection"]),
   description: z.string().trim().min(5).max(1000),
   priceMinGross: z.coerce.number().min(0).max(1_000_000),
@@ -83,14 +83,14 @@ export const adminServiceSchema = z.object({
   partsLeadTimeMinDays: z.coerce.number().int().min(0).max(365).nullable().optional(),
   partsLeadTimeMaxDays: z.coerce.number().int().min(0).max(365).nullable().optional(),
   requiresInitialDiagnosis: z.boolean().default(false),
-}).refine((data) => data.priceMaxGross >= data.priceMinGross, { message: "Cena maksymalna nie może być niższa niż minimalna.", path: ["priceMaxGross"] });
+}).refine((data) => data.priceMaxGross >= data.priceMinGross, { message: "The maximum price cannot be lower than the minimum price.", path: ["priceMaxGross"] });
 
 export const adminSlotSchema = z.object({
   mechanicId: z.string().trim().min(1),
   startsAt: z.string().datetime({ offset: true }),
   endsAt: z.string().datetime({ offset: true }),
 }).refine((data) => new Date(data.endsAt) > new Date(data.startsAt), {
-  message: "Koniec terminu musi przypadać po jego rozpoczęciu.",
+  message: "The appointment must end after it starts.",
   path: ["endsAt"],
 });
 

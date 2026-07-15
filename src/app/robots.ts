@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/", "/rezerwacja/"],
+      disallow: ["/admin", "/api/", "/booking/"],
     },
     sitemap: absoluteUrl("/sitemap.xml"),
     host: new URL(absoluteUrl("/")).origin,

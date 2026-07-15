@@ -2,14 +2,14 @@
 -- Every workshop below is fictional and marked as a demo business.
 
 insert into public.specializations (id, slug, name, description) values
-  ('20000000-0000-4000-8000-000000000001', 'battery-diagnostics', 'Diagnostyka baterii', 'Testy kondycji, pojemności i równowagi modułów baterii trakcyjnej.'),
-  ('20000000-0000-4000-8000-000000000002', 'high-voltage', 'Układy wysokiego napięcia', 'Diagnostyka i bezpieczna obsługa instalacji wysokiego napięcia.'),
-  ('20000000-0000-4000-8000-000000000003', 'charging-systems', 'Układy ładowania', 'Gniazda, ładowarki pokładowe i komunikacja z punktem ładowania.'),
-  ('20000000-0000-4000-8000-000000000004', 'ev-electronics', 'Elektronika samochodów EV', 'Sterowniki, wiązki i instalacje niskonapięciowe pojazdów EV.'),
-  ('20000000-0000-4000-8000-000000000005', 'drive-units', 'Silniki i układy napędowe', 'Silniki elektryczne, falowniki i przekładnie redukcyjne.'),
-  ('20000000-0000-4000-8000-000000000006', 'thermal-management', 'Zarządzanie termiczne', 'Pompy ciepła oraz chłodzenie baterii i napędu.'),
-  ('20000000-0000-4000-8000-000000000007', 'software-diagnostics', 'Diagnostyka komputerowa', 'Odczyt parametrów, błędów i diagnostyka oprogramowania.'),
-  ('20000000-0000-4000-8000-000000000008', 'chassis-brakes', 'Hamulce i zawieszenie EV', 'Układy mechaniczne z uwzględnieniem specyfiki cięższych pojazdów EV.')
+  ('20000000-0000-4000-8000-000000000001', 'battery-diagnostics', 'Battery diagnostics', 'Traction battery health, capacity and module balance testing.'),
+  ('20000000-0000-4000-8000-000000000002', 'high-voltage', 'High-voltage systems', 'Diagnostics and safe handling of high-voltage systems.'),
+  ('20000000-0000-4000-8000-000000000003', 'charging-systems', 'Charging systems', 'Sockets, on-board chargers and charging point communication.'),
+  ('20000000-0000-4000-8000-000000000004', 'ev-electronics', 'EV electronics', 'Controllers, wiring harnesses and low-voltage EV systems.'),
+  ('20000000-0000-4000-8000-000000000005', 'drive-units', 'Motors and drivetrains', 'Electric motors, inverters and reduction gearboxes.'),
+  ('20000000-0000-4000-8000-000000000006', 'thermal-management', 'Thermal management', 'Heat pumps and battery and drivetrain cooling.'),
+  ('20000000-0000-4000-8000-000000000007', 'software-diagnostics', 'Computer diagnostics', 'Parameter and fault reading plus software diagnostics.'),
+  ('20000000-0000-4000-8000-000000000008', 'chassis-brakes', 'EV brakes and suspension', 'Mechanical systems adapted to the characteristics of heavier EVs.')
 on conflict (slug) do update set
   name = excluded.name,
   description = excluded.description,
@@ -31,14 +31,14 @@ insert into public.vehicle_brands (id, slug, name) values
 on conflict (slug) do update set name = excluded.name, is_active = true;
 
 insert into public.services (id, slug, name, description, category) values
-  ('40000000-0000-4000-8000-000000000001', 'battery-health-check', 'Test kondycji baterii', 'Pomiar parametrów baterii trakcyjnej i raport jej kondycji.', 'battery'),
-  ('40000000-0000-4000-8000-000000000002', 'computer-diagnostics', 'Diagnostyka komputerowa EV', 'Odczyt błędów, danych bieżących i wstępna identyfikacja usterki.', 'diagnostics'),
-  ('40000000-0000-4000-8000-000000000003', 'charging-system-repair', 'Diagnostyka układu ładowania', 'Sprawdzenie gniazda, ładowarki pokładowej i komunikacji ładowania.', 'charging'),
-  ('40000000-0000-4000-8000-000000000004', 'high-voltage-repair', 'Naprawa układu wysokiego napięcia', 'Diagnostyka i naprawa wybranych elementów instalacji HV.', 'electrical'),
-  ('40000000-0000-4000-8000-000000000005', 'ev-inspection', 'Przegląd okresowy samochodu EV', 'Kontrola podwozia, hamulców, ogumienia i podstawowych parametrów EV.', 'maintenance'),
-  ('40000000-0000-4000-8000-000000000006', 'heat-pump-ac', 'Serwis pompy ciepła i klimatyzacji', 'Diagnostyka układu termicznego kabiny i baterii.', 'climate'),
-  ('40000000-0000-4000-8000-000000000007', 'brakes-suspension', 'Hamulce i zawieszenie', 'Kontrola oraz naprawa hamulców i zawieszenia samochodu elektrycznego.', 'maintenance'),
-  ('40000000-0000-4000-8000-000000000008', 'pre-purchase-inspection', 'Inspekcja EV przed zakupem', 'Wielopunktowa kontrola używanego EV wraz z podstawowym raportem baterii.', 'inspection')
+  ('40000000-0000-4000-8000-000000000001', 'battery-health-check', 'Battery health test', 'Traction battery parameter measurement and health report.', 'battery'),
+  ('40000000-0000-4000-8000-000000000002', 'computer-diagnostics', 'EV computer diagnostics', 'Fault and live-data reading with initial issue identification.', 'diagnostics'),
+  ('40000000-0000-4000-8000-000000000003', 'charging-system-repair', 'Charging system diagnostics', 'Inspection of the socket, on-board charger and charging communication.', 'charging'),
+  ('40000000-0000-4000-8000-000000000004', 'high-voltage-repair', 'High-voltage system repair', 'Diagnostics and repair of selected HV system components.', 'electrical'),
+  ('40000000-0000-4000-8000-000000000005', 'ev-inspection', 'Scheduled EV inspection', 'Inspection of the chassis, brakes, tires and basic EV parameters.', 'maintenance'),
+  ('40000000-0000-4000-8000-000000000006', 'heat-pump-ac', 'Heat pump and climate control service', 'Diagnostics of the cabin and battery thermal system.', 'climate'),
+  ('40000000-0000-4000-8000-000000000007', 'brakes-suspension', 'Brakes and suspension', 'Inspection and repair of electric vehicle brakes and suspension.', 'maintenance'),
+  ('40000000-0000-4000-8000-000000000008', 'pre-purchase-inspection', 'Pre-purchase EV inspection', 'Multi-point used EV inspection with a basic battery report.', 'inspection')
 on conflict (slug) do update set
   name = excluded.name,
   description = excluded.description,
@@ -53,35 +53,35 @@ insert into public.mechanics (
     '10000000-0000-4000-8000-000000000001',
     'voltpro-centrum-demo',
     'VoltPro Centrum (DEMO)',
-    'Fikcyjny warszawski serwis demonstracyjny specjalizujący się w bateriach i diagnostyce EV.',
-    'Fikcyjny serwis utworzony wyłącznie na potrzeby prezentacji E-Mechanik. Zespół demonstracyjny zajmuje się diagnostyką baterii, elektroniką oraz oprogramowaniem popularnych samochodów elektrycznych.',
+    'A fictional Warsaw demo center specializing in batteries and EV diagnostics.',
+    'A fictional center created solely for the E-Mechanik demo. The sample team handles battery diagnostics, electronics and software for popular electric vehicles.',
     'warszawa@e-mechanik.example', '+48 000 000 101', '/mechanic-placeholder-01.svg', 12, 'active', true, true, true,
-    array['Parking', 'Poczekalnia', 'Wi-Fi']
+    array['Parking', 'Waiting room', 'Wi-Fi']
   ),
   (
     '10000000-0000-4000-8000-000000000002',
     'ekonaped-lab-demo',
     'EkoNapęd Lab (DEMO)',
-    'Fikcyjny serwis demonstracyjny w Krakowie skupiony na ładowaniu i elektronice pojazdowej.',
-    'Fikcyjna firma demonstracyjna. Oferta pokazuje, jak serwis może prezentować diagnostykę ładowarek pokładowych, instalacji niskonapięciowych i komputerową diagnostykę EV.',
+    'A fictional Kraków demo center focused on charging and vehicle electronics.',
+    'A fictional demo company showing how a service center can present on-board charger, low-voltage system and EV computer diagnostics.',
     'krakow@e-mechanik.example', '+48 000 000 102', '/mechanic-placeholder-02.svg', 9, 'active', true, true, true,
-    array['Parking', 'Płatność kartą']
+    array['Parking', 'Card payments']
   ),
   (
     '10000000-0000-4000-8000-000000000003',
     'bateria-plus-demo',
     'Bateria+ Serwis (DEMO)',
-    'Fikcyjne wrocławskie centrum demonstracyjne baterii, instalacji HV i zarządzania termicznego.',
-    'To przykładowy, nieistniejący serwis przygotowany do testowania platformy. Profil prezentuje usługi związane z baterią trakcyjną, wysokim napięciem oraz chłodzeniem podzespołów.',
+    'A fictional Wrocław demo center for batteries, HV systems and thermal management.',
+    'A fictional sample center created for platform testing. Its profile presents traction battery, high-voltage and component cooling services.',
     'wroclaw@e-mechanik.example', '+48 000 000 103', '/mechanic-placeholder-03.svg', 14, 'active', true, true, true,
-    array['Poczekalnia', 'Wi-Fi']
+    array['Waiting room', 'Wi-Fi']
   ),
   (
     '10000000-0000-4000-8000-000000000004',
     'polnoc-ev-garage-demo',
     'Północ EV Garage (DEMO)',
-    'Fikcyjny gdański serwis demonstracyjny przeglądów, hamulców i kontroli samochodów EV.',
-    'Fikcyjny profil demonstracyjny, który nie reprezentuje prawdziwej firmy. Pokazuje ofertę przeglądów okresowych, inspekcji przed zakupem oraz obsługi podwozia samochodów elektrycznych.',
+    'A fictional Gdańsk demo center for EV inspections, brakes and checks.',
+    'A fictional demo profile that does not represent a real business. It shows scheduled inspections, pre-purchase checks and electric vehicle chassis servicing.',
     'gdansk@e-mechanik.example', '+48 000 000 104', '/mechanic-placeholder-04.svg', 7, 'active', true, true, false,
     array['Parking']
   ),
@@ -89,37 +89,37 @@ insert into public.mechanics (
     '10000000-0000-4000-8000-000000000005',
     'zielony-moment-demo',
     'Zielony Moment (DEMO)',
-    'Fikcyjny poznański serwis demonstracyjny napędów, układów termicznych i ładowania.',
-    'Przykładowy serwis istniejący wyłącznie w bazie demonstracyjnej E-Mechanik. Profil ilustruje specjalizację w napędach elektrycznych, pompach ciepła i układach ładowania.',
+    'A fictional Poznań demo center for drivetrains, thermal systems and charging.',
+    'A sample center that exists only in the E-Mechanik demo database. Its profile illustrates expertise in electric drivetrains, heat pumps and charging systems.',
     'poznan@e-mechanik.example', '+48 000 000 105', '/mechanic-placeholder-01.svg', 11, 'active', true, true, false,
-    array['Parking', 'Płatność kartą']
+    array['Parking', 'Card payments']
   ),
   (
     '10000000-0000-4000-8000-000000000006',
     'slaski-volt-demo',
     'Śląski Volt (DEMO)',
-    'Fikcyjny katowicki serwis demonstracyjny układów wysokiego napięcia i elektroniki EV.',
-    'Nieistniejąca firma utworzona na potrzeby testów. Profil demonstruje ofertę doświadczonego serwisu instalacji HV, elektroniki pojazdowej i baterii trakcyjnych.',
+    'A fictional Katowice demo center for high-voltage systems and EV electronics.',
+    'A fictional business created for testing. The profile demonstrates an experienced center offering HV, vehicle electronics and traction battery services.',
     'katowice@e-mechanik.example', '+48 000 000 106', '/mechanic-placeholder-02.svg', 16, 'active', true, true, true,
-    array['Parking', 'Poczekalnia']
+    array['Parking', 'Waiting room']
   ),
   (
     '10000000-0000-4000-8000-000000000007',
     'elektromobil-service-demo',
     'ElektroMobil Service (DEMO)',
-    'Fikcyjny łódzki serwis demonstracyjny diagnostyki komputerowej, oprogramowania i napędów.',
-    'Fikcyjna wizytówka do sprawdzania funkcji E-Mechanik. Przedstawia przykładowe usługi diagnostyczne, inspekcje przed zakupem i obsługę układów napędowych EV.',
+    'A fictional Łódź demo center for computer diagnostics, software and drivetrains.',
+    'A fictional profile used to test E-Mechanik features. It presents sample diagnostics, pre-purchase inspections and EV drivetrain services.',
     'lodz@e-mechanik.example', '+48 000 000 107', '/mechanic-placeholder-03.svg', 8, 'active', true, true, false,
-    array['Wi-Fi', 'Płatność kartą']
+    array['Wi-Fi', 'Card payments']
   ),
   (
     '10000000-0000-4000-8000-000000000008',
     'lubelskie-ev-studio-demo',
     'Lubelskie EV Studio (DEMO)',
-    'Fikcyjny lubelski serwis demonstracyjny baterii, przeglądów i układów ładowania.',
-    'Ten serwis nie jest prawdziwą firmą i służy wyłącznie do demonstracji. Profil łączy kontrolę baterii, przeglądy okresowe oraz diagnostykę problemów z ładowaniem.',
+    'A fictional Lublin demo center for batteries, inspections and charging systems.',
+    'This center is not a real business and exists only for demonstration. The profile combines battery checks, scheduled inspections and charging issue diagnostics.',
     'lublin@e-mechanik.example', '+48 000 000 108', '/mechanic-placeholder-04.svg', 10, 'active', true, true, false,
-    array['Parking', 'Poczekalnia']
+    array['Parking', 'Waiting room']
   )
 on conflict (slug) do update set
   name = excluded.name,
@@ -139,14 +139,14 @@ insert into public.mechanic_locations (
   id, mechanic_id, label, address_line_1, postal_code, city, voivodeship,
   latitude, longitude, is_primary
 ) values
-  ('11000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Lokalizacja demonstracyjna', 'ul. Demonstracyjna 12', '00-001', 'Warszawa', 'mazowieckie', 52.229676, 21.012229, true),
-  ('11000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000002', 'Lokalizacja demonstracyjna', 'ul. Przykładowa 8', '30-001', 'Kraków', 'małopolskie', 50.064650, 19.944980, true),
-  ('11000000-0000-4000-8000-000000000003', '10000000-0000-4000-8000-000000000003', 'Lokalizacja demonstracyjna', 'ul. Testowa 21', '50-001', 'Wrocław', 'dolnośląskie', 51.107883, 17.038538, true),
-  ('11000000-0000-4000-8000-000000000004', '10000000-0000-4000-8000-000000000004', 'Lokalizacja demonstracyjna', 'ul. Prototypowa 4', '80-001', 'Gdańsk', 'pomorskie', 54.352025, 18.646638, true),
-  ('11000000-0000-4000-8000-000000000005', '10000000-0000-4000-8000-000000000005', 'Lokalizacja demonstracyjna', 'ul. Makietowa 17', '60-001', 'Poznań', 'wielkopolskie', 52.406374, 16.925168, true),
-  ('11000000-0000-4000-8000-000000000006', '10000000-0000-4000-8000-000000000006', 'Lokalizacja demonstracyjna', 'ul. Wirtualna 6', '40-001', 'Katowice', 'śląskie', 50.264892, 19.023782, true),
-  ('11000000-0000-4000-8000-000000000007', '10000000-0000-4000-8000-000000000007', 'Lokalizacja demonstracyjna', 'ul. Pilotażowa 15', '90-001', 'Łódź', 'łódzkie', 51.759248, 19.455983, true),
-  ('11000000-0000-4000-8000-000000000008', '10000000-0000-4000-8000-000000000008', 'Lokalizacja demonstracyjna', 'ul. Modelowa 9', '20-001', 'Lublin', 'lubelskie', 51.246454, 22.568446, true)
+  ('11000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Demo location', '12 Demonstracyjna Street', '00-001', 'Warsaw', 'Masovia', 52.229676, 21.012229, true),
+  ('11000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000002', 'Demo location', '8 Przykładowa Street', '30-001', 'Kraków', 'Lesser Poland', 50.064650, 19.944980, true),
+  ('11000000-0000-4000-8000-000000000003', '10000000-0000-4000-8000-000000000003', 'Demo location', '21 Testowa Street', '50-001', 'Wrocław', 'Lower Silesia', 51.107883, 17.038538, true),
+  ('11000000-0000-4000-8000-000000000004', '10000000-0000-4000-8000-000000000004', 'Demo location', '4 Prototypowa Street', '80-001', 'Gdańsk', 'Pomerania', 54.352025, 18.646638, true),
+  ('11000000-0000-4000-8000-000000000005', '10000000-0000-4000-8000-000000000005', 'Demo location', '17 Makietowa Street', '60-001', 'Poznań', 'Greater Poland', 52.406374, 16.925168, true),
+  ('11000000-0000-4000-8000-000000000006', '10000000-0000-4000-8000-000000000006', 'Demo location', '6 Wirtualna Street', '40-001', 'Katowice', 'Silesia', 50.264892, 19.023782, true),
+  ('11000000-0000-4000-8000-000000000007', '10000000-0000-4000-8000-000000000007', 'Demo location', '15 Pilotażowa Street', '90-001', 'Łódź', 'Łódź', 51.759248, 19.455983, true),
+  ('11000000-0000-4000-8000-000000000008', '10000000-0000-4000-8000-000000000008', 'Demo location', '9 Modelowa Street', '20-001', 'Lublin', 'Lublin', 51.246454, 22.568446, true)
 on conflict (id) do update set
   address_line_1 = excluded.address_line_1,
   postal_code = excluded.postal_code,
@@ -260,8 +260,8 @@ select
   offers.price_max,
   offers.duration_minutes,
   offers.diagnostic_required,
-  'Przykładowa oferta demonstracyjna — ostateczny zakres i cena wymagają potwierdzenia przez serwis.',
-  array['model pojazdu', 'zakres usterki', 'koszt części'],
+  'Sample demo offer — the final scope and price require confirmation by the service center.',
+  array['vehicle model', 'fault scope', 'parts cost'],
   case when offers.diagnostic_required then 60 else 0 end,
   case when offers.diagnostic_required then 1 else 0 end,
   case when offers.diagnostic_required then 7 else 2 end
@@ -282,13 +282,13 @@ on conflict (mechanic_id, service_id) do update set
 
 with weekdays(day_of_week, day_label) as (
   values
-    (1::smallint, 'Poniedziałek'),
-    (2::smallint, 'Wtorek'),
-    (3::smallint, 'Środa'),
-    (4::smallint, 'Czwartek'),
-    (5::smallint, 'Piątek'),
-    (6::smallint, 'Sobota'),
-    (7::smallint, 'Niedziela')
+    (1::smallint, 'Monday'),
+    (2::smallint, 'Tuesday'),
+    (3::smallint, 'Wednesday'),
+    (4::smallint, 'Thursday'),
+    (5::smallint, 'Friday'),
+    (6::smallint, 'Saturday'),
+    (7::smallint, 'Sunday')
 ), demo_mechanics as (
   select id from public.mechanics where slug like '%-demo'
 )
@@ -363,9 +363,9 @@ select
   coalesce(ms.price_min_gross, 0),
   coalesce(ms.price_max_gross, ms.price_min_gross, 0),
   jsonb_build_array(
-    'model i wariant pojazdu',
+    'vehicle model and variant',
     'zakres wykrytej usterki',
-    'dostępność i koszt części'
+    'parts availability and cost'
   ),
   ms.requires_initial_diagnosis,
   'Kwota orientacyjna. Ostateczna wycena wymaga potwierdzenia zakresu prac.'
@@ -393,7 +393,7 @@ select
   coalesce(ms.parts_lead_time_max_days, ms.parts_lead_time_min_days, 0),
   coalesce(ms.standard_duration_minutes, 60),
   coalesce(ms.standard_duration_minutes, 60) + ms.additional_diagnostic_minutes + 60,
-  jsonb_build_array('zakres naprawy', 'wynik diagnostyki', 'czas dostawy części')
+  jsonb_build_array('repair scope', 'diagnostic result', 'parts lead time')
 from public.mechanic_services ms
 join public.mechanics m on m.id = ms.mechanic_id
 where m.slug like '%-demo'
@@ -407,12 +407,12 @@ on conflict (mechanic_service_id, name) do update set
   factors = excluded.factors;
 
 insert into public.chat_questions (id, slug, question, display_order) values
-  ('60000000-0000-4000-8000-000000000001', 'supported-model', 'Czy obsługujecie mój model samochodu?', 10),
-  ('60000000-0000-4000-8000-000000000002', 'battery-diagnostics', 'Czy wykonujecie diagnostykę baterii?', 20),
-  ('60000000-0000-4000-8000-000000000003', 'own-parts', 'Czy mogę dostarczyć własne części?', 30),
-  ('60000000-0000-4000-8000-000000000004', 'replacement-car', 'Czy oferujecie samochód zastępczy?', 40),
-  ('60000000-0000-4000-8000-000000000005', 'appointment-preparation', 'Jak przygotować samochód do wizyty?', 50),
-  ('60000000-0000-4000-8000-000000000006', 'parts-in-price', 'Czy podana cena obejmuje części?', 60)
+  ('60000000-0000-4000-8000-000000000001', 'supported-model', 'Do you support my vehicle model?', 10),
+  ('60000000-0000-4000-8000-000000000002', 'battery-diagnostics', 'Do you perform battery diagnostics?', 20),
+  ('60000000-0000-4000-8000-000000000003', 'own-parts', 'Can I supply my own parts?', 30),
+  ('60000000-0000-4000-8000-000000000004', 'replacement-car', 'Do you offer a courtesy car?', 40),
+  ('60000000-0000-4000-8000-000000000005', 'appointment-preparation', 'How should I prepare my vehicle for the appointment?', 50),
+  ('60000000-0000-4000-8000-000000000006', 'parts-in-price', 'Does the listed price include parts?', 60)
 on conflict (slug) do update set
   question = excluded.question,
   display_order = excluded.display_order,

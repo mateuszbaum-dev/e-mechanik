@@ -7,7 +7,7 @@ import { adminMechanicSchema } from "@/lib/validation";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  if (!(await isAdminSessionValid())) return NextResponse.json({ error: "Wymagane logowanie." }, { status: 401 });
+  if (!(await isAdminSessionValid())) return NextResponse.json({ error: "Sign-in required." }, { status: 401 });
   try {
     return NextResponse.json({ mechanics: await listMechanics({ includeInactive: true }) });
   } catch (error) {
@@ -16,13 +16,13 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  if (!(await isAdminSessionValid())) return NextResponse.json({ error: "Wymagane logowanie." }, { status: 401 });
-  if (!sameOrigin(request)) return NextResponse.json({ error: "Nieprawidłowe źródło żądania." }, { status: 403 });
+  if (!(await isAdminSessionValid())) return NextResponse.json({ error: "Sign-in required." }, { status: 401 });
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   try {
     const input = adminMechanicSchema.parse(await request.json());
     const result = await upsertMechanic(input);
     return NextResponse.json({ success: true, mechanic: result });
   } catch (error) {
-    return jsonError(error, "Nie udało się zapisać serwisu.");
+    return jsonError(error, "The service center could not be saved.");
   }
 }

@@ -1,37 +1,37 @@
-# Warstwa danych E-Mechanik
+# E-Mechanik data layer
 
-Folder zawiera kompletny model Supabase/PostgreSQL, polityki RLS, atomowe RPC rezerwacji, publiczny bucket na grafiki serwisów oraz fikcyjne dane demonstracyjne.
+This directory contains the complete Supabase/PostgreSQL schema, Row Level Security policies, atomic booking RPC, public service center asset bucket and fictional demo data.
 
-## Uruchomienie lokalne
+## Local setup
 
-Po zainstalowaniu Supabase CLI i Dockera, z katalogu głównego projektu:
+After installing the Supabase CLI and Docker, run from the project root:
 
 ```bash
 supabase start
 supabase db reset
 ```
 
-`db reset` wykonuje migracje w kolejności i automatycznie uruchamia `seed.sql`. Test transakcyjny RPC można uruchomić na lokalnej bazie poleceniem:
+`db reset` applies migrations in order and runs `seed.sql`. Run the transactional RPC test with:
 
 ```bash
 psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/booking_rpc.sql
 ```
 
-## Wdrożenie do projektu Supabase
+## Deploy to Supabase
 
 ```bash
 supabase login
-supabase link --project-ref TWOJ_PROJECT_REF
+supabase link --project-ref YOUR_PROJECT_REF
 supabase db push
 supabase db seed
 ```
 
-Nie należy umieszczać `service_role` ani hasła bazy w kodzie klienckim. Frontend używa wyłącznie publicznego URL projektu i klucza `anon`.
+Never expose the `service_role` key or database password in client code. The frontend uses only the public project URL and `anon` key.
 
-## Pierwszy administrator
+## First administrator
 
-1. Załóż zwykłe konto przez Supabase Auth.
-2. W SQL Editor projektu wykonaj jako właściciel bazy (podstaw właściwy e-mail):
+1. Create a regular account through Supabase Auth.
+2. Run this in the project SQL Editor, replacing the email address:
 
 ```sql
 update public.profiles p
@@ -40,41 +40,24 @@ from auth.users u
 where p.id = u.id and lower(u.email) = lower('admin@example.com');
 ```
 
-Panel aplikacji może następnie sprawdzać `profiles.role = 'admin'`. Zwykły użytkownik nie może sam zmienić swojej roli — chronią to jednocześnie RLS i trigger.
+The application can then check `profiles.role = 'admin'`. RLS and a trigger prevent regular users from changing their own role.
 
-## Rezerwacja
+## Atomic booking
 
-Anonimowy lub zalogowany klient nie ma bezpośredniego prawa `INSERT` do `bookings`. Powinien wywołać RPC `create_booking` z dokładnie tymi parametrami:
+Anonymous and signed-in clients cannot insert directly into `bookings`. They call `create_booking` with the appointment, service, contact, vehicle and consent fields.
 
-```ts
-const { data, error } = await supabase.rpc("create_booking", {
-  p_slot_id: slotId,
-  p_service_id: serviceId ?? null,
-  p_customer_name: name,
-  p_customer_email: email,
-  p_customer_phone: phone,
-  p_vehicle_brand: brand,
-  p_vehicle_model: model,
-  p_vehicle_year: year,
-  p_registration_number: registrationNumber ?? null,
-  p_problem_description: description,
-  p_terms_accepted: true,
-  p_privacy_accepted: true,
-});
-```
+The RPC returns `booking_id`, `booking_number`, `status` and `scheduled_start`. It locks the appointment row, verifies that the service center and service are active, inserts the booking and marks the appointment as booked in one transaction. A partial unique index provides additional double-booking protection.
 
-RPC zwraca `booking_id`, `booking_number`, `status` i `scheduled_start`. Funkcja blokuje wiersz terminu, sprawdza aktywność serwisu i usługi, zapisuje rezerwację oraz zmienia termin na `booked` w jednej transakcji. Częściowy indeks unikalny jest dodatkową ochroną przed podwójną rezerwacją.
+Each booking also creates a `pending` record in `notification_outbox`. A production Edge Function or secure worker should claim these records, send notifications, mark successful rows as `sent` and retry failures. Provider keys must remain server-side secrets.
 
-Każda rezerwacja tworzy też rekord `pending` w `notification_outbox`. Aby uruchomić prawdziwe wiadomości, należy skonfigurować dostawcę (np. Resend), utworzyć Supabase Edge Function lub bezpieczny worker odczytujący rekordy `pending`, a klucz dostawcy zapisać jako sekret funkcji. Po wysyłce worker powinien ustawić `status = 'sent'` i `processed_at`; przy błędzie zwiększyć `attempt_count`, zapisać `last_error` i wyznaczyć późniejsze `available_at`. Klucz dostawcy nie może trafić do frontendu.
+## Images
 
-## Obrazy
+The `mechanic-assets` bucket is publicly readable. Only administrators can upload, edit or delete JPEG, PNG or WebP files up to 5 MiB. Store the public URL in `mechanics.image_url`, `mechanics.logo_url` or `mechanics.cover_image_url`.
 
-Bucket `mechanic-assets` jest publiczny do odczytu. Tylko administrator może przesyłać, zmieniać i usuwać pliki JPEG, PNG lub WebP do 5 MiB. Publiczny URL pliku należy zapisać w `mechanics.image_url` (główna grafika używana przez aplikację), `mechanics.logo_url` albo `mechanics.cover_image_url`.
+## Time zone
 
-## Strefa czasowa
+`availability_slots.starts_at` and `ends_at` use `timestamptz` and are stored as UTC instants. Demo appointments originate from local `Europe/Warsaw` time, and the interface renders them in that time zone.
 
-`availability_slots.starts_at` i `ends_at` są typu `timestamptz`; PostgreSQL przechowuje momenty w UTC. Terminy demonstracyjne są tworzone z lokalnego czasu `Europe/Warsaw`, a interfejs powinien renderować je w tej samej strefie.
+## Demo data
 
-## Dane demo
-
-Seed tworzy osiem jednoznacznie oznaczonych, fikcyjnych serwisów z Warszawy, Krakowa, Wrocławia, Gdańska, Poznania, Katowic, Łodzi i Lublina. Dodaje marki, specjalizacje, po 4 oferty, godziny pracy, sześć przyszłych terminów na serwis oraz przykładowe reguły przyszłej wyceny, czasu i Easy Chat.
+The seed creates eight clearly labeled fictional service centers in Warsaw, Kraków, Wrocław, Gdańsk, Poznań, Katowice, Łódź and Lublin. It includes brands, expertise, four services per center, opening hours, six future appointments per center and sample rules for estimates, durations and Easy Chat.

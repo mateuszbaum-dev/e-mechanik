@@ -88,7 +88,7 @@ async function readDemoStore(): Promise<DemoStore> {
 async function writeDemoStore(store: DemoStore) {
   if (process.env.NODE_ENV === "production") {
     throw new RepositoryError(
-      "Zapisy są wyłączone do czasu skonfigurowania Supabase.",
+      "Writes are disabled until Supabase is configured.",
       "DATABASE_NOT_CONFIGURED",
       503,
     );
@@ -140,7 +140,7 @@ function mapSupabaseMechanic(rowValue: unknown): Mechanic {
     return {
       id: textValue(link.id, textValue(service.id)),
       slug: textValue(service.slug, "usluga"),
-      name: textValue(link.custom_name, textValue(service.name, "Usługa serwisowa")),
+      name: textValue(link.custom_name, textValue(service.name, "Workshop service")),
       category: textValue(service.category, "maintenance") as MechanicService["category"],
       description: textValue(link.custom_description, textValue(service.description)),
       price: {
@@ -166,14 +166,14 @@ function mapSupabaseMechanic(rowValue: unknown): Mechanic {
     id: textValue(row.id),
     slug: textValue(row.slug),
     name: textValue(row.name),
-    legalNotice: "Profil serwisu w bazie E-Mechanik.",
+    legalNotice: "Service center profile in the E-Mechanik database.",
     status: row.is_active === false ? "inactive" : "active",
     isDemo: Boolean(row.is_demo),
     isFeatured: Boolean(row.is_featured),
     acceptsNewClients: row.accepts_new_clients !== false,
     image: {
       url: textValue(row.image_url) || "/mechanic-placeholder-01.svg",
-      alt: `Ilustracja serwisu ${textValue(row.name)}`,
+      alt: `Illustration of ${textValue(row.name)}`,
       initials: textValue(row.name).split(" ").map((part) => part[0]).join("").slice(0, 2),
       accentColor: "#dff7eb",
     },
@@ -243,7 +243,7 @@ export async function listMechanics(options: { includeInactive?: boolean } = {})
   let query = supabase.from("mechanics").select(mechanicSelect).order("is_featured", { ascending: false }).order("name");
   if (!options.includeInactive) query = query.eq("is_active", true);
   const { data, error } = await query;
-  if (error) throw new RepositoryError(`Nie udało się pobrać serwisów: ${error.message}`);
+  if (error) throw new RepositoryError(`Service centers could not be loaded: ${error.message}`);
   return (data ?? []).map(mapSupabaseMechanic);
 }
 
@@ -280,7 +280,7 @@ export async function createBooking(input: BookingInput) {
     });
     if (error) {
       const conflict = error.message.toLowerCase().includes("slot") || error.code === "23505";
-      throw new RepositoryError(conflict ? "Ten termin został już zajęty. Wybierz inny." : error.message, conflict ? "SLOT_UNAVAILABLE" : "BOOKING_FAILED", conflict ? 409 : 400);
+      throw new RepositoryError(conflict ? "This appointment has already been taken. Choose another." : error.message, conflict ? "SLOT_UNAVAILABLE" : "BOOKING_FAILED", conflict ? 409 : 400);
     }
     const result = Array.isArray(data) ? data[0] : data;
     return {
@@ -293,13 +293,13 @@ export async function createBooking(input: BookingInput) {
 
   return withDemoStoreLock(async (store) => {
     const mechanic = store.mechanics.find((item) => item.id === input.mechanicId && item.status === "active");
-    if (!mechanic) throw new RepositoryError("Nie znaleziono wybranego serwisu.", "MECHANIC_NOT_FOUND", 404);
+    if (!mechanic) throw new RepositoryError("The selected service center was not found.", "MECHANIC_NOT_FOUND", 404);
     const slot = mechanic.availabilitySlots.find((item) => item.id === input.slotId);
     if (!slot || slot.status !== "available" || new Date(slot.startsAt) <= new Date()) {
-      throw new RepositoryError("Ten termin został już zajęty. Wybierz inny.", "SLOT_UNAVAILABLE", 409);
+      throw new RepositoryError("This appointment has already been taken. Choose another.", "SLOT_UNAVAILABLE", 409);
     }
     const service = mechanic.services.find((item) => item.id === input.serviceId);
-    if (!service) throw new RepositoryError("Wybrana usługa nie jest dostępna.", "SERVICE_NOT_FOUND", 400);
+    if (!service) throw new RepositoryError("The selected service is not available.", "SERVICE_NOT_FOUND", 400);
     slot.status = "booked";
     const record: BookingRecord = {
       id: randomUUID(),
@@ -408,7 +408,7 @@ export async function updateBookingStatus(bookingId: string, status: BookingStat
   }
   await withDemoStoreLock(async (store) => {
     const booking = store.bookings.find((item) => item.id === bookingId);
-    if (!booking) throw new RepositoryError("Nie znaleziono rezerwacji.", "NOT_FOUND", 404);
+    if (!booking) throw new RepositoryError("The booking was not found.", "NOT_FOUND", 404);
     booking.status = status;
     if (status === "cancelled") {
       const mechanic = store.mechanics.find((item) => item.id === booking.mechanicId);
@@ -466,14 +466,14 @@ export async function upsertMechanic(input: AdminMechanicInput) {
 
   return withDemoStoreLock(async (store) => {
     const existing = input.id ? store.mechanics.find((item) => item.id === input.id) : undefined;
-    if (store.mechanics.some((item) => item.slug === input.slug && item.id !== input.id)) throw new RepositoryError("Taki slug już istnieje.", "DUPLICATE_SLUG", 409);
+    if (store.mechanics.some((item) => item.slug === input.slug && item.id !== input.id)) throw new RepositoryError("This slug already exists.", "DUPLICATE_SLUG", 409);
     const base = existing ?? cloneDemoMechanics()[0];
     const mechanic: Mechanic = {
       ...structuredClone(base),
       id: existing?.id ?? randomUUID(), slug: input.slug, name: input.name, status: input.status, shortDescription: input.shortDescription,
       description: input.description, yearsExperience: input.yearsExperience, specializations: input.specializations, vehicleBrands: input.vehicleBrands,
-      isFeatured: false, legalNotice: "Fikcyjny profil demonstracyjny utworzony w panelu E-Mechanik.",
-      image: { ...base.image, url: input.imageUrl || base.image.url, alt: `Ilustracja serwisu ${input.name}`, initials: input.name.split(" ").map((part) => part[0]).join("").slice(0, 2) },
+      isFeatured: false, legalNotice: "Fictional demo profile created in the E-Mechanik admin panel.",
+      image: { ...base.image, url: input.imageUrl || base.image.url, alt: `Illustration of ${input.name}`, initials: input.name.split(" ").map((part) => part[0]).join("").slice(0, 2) },
       contact: { email: input.email, phone: input.phone, website: null },
       location: { ...base.location, city: input.city, postalCode: input.postalCode, addressLine1: input.addressLine1, voivodeship: input.voivodeship, latitude: input.latitude, longitude: input.longitude },
       availabilitySlots: existing?.availabilitySlots ?? [],
@@ -494,9 +494,9 @@ export async function addAvailabilitySlot(input: AdminSlotInput) {
   }
   return withDemoStoreLock(async (store) => {
     const mechanic = store.mechanics.find((item) => item.id === input.mechanicId);
-    if (!mechanic) throw new RepositoryError("Nie znaleziono serwisu.", "NOT_FOUND", 404);
+    if (!mechanic) throw new RepositoryError("The service center was not found.", "NOT_FOUND", 404);
     const overlaps = mechanic.availabilitySlots.some((slot) => slot.status !== "blocked" && new Date(input.startsAt) < new Date(slot.endsAt) && new Date(input.endsAt) > new Date(slot.startsAt));
-    if (overlaps) throw new RepositoryError("Termin nakłada się na istniejący slot.", "SLOT_OVERLAP", 409);
+    if (overlaps) throw new RepositoryError("The appointment overlaps an existing slot.", "SLOT_OVERLAP", 409);
     const slot: AvailabilitySlot = { id: randomUUID(), mechanicId: mechanic.id, startsAt: input.startsAt, endsAt: input.endsAt, timeZone: "Europe/Warsaw", status: "available" };
     mechanic.availabilitySlots.push(slot);
     await writeDemoStore(store);
@@ -514,7 +514,7 @@ export async function deleteAvailabilitySlot(slotId: string) {
   await withDemoStoreLock(async (store) => {
     for (const mechanic of store.mechanics) {
       const slot = mechanic.availabilitySlots.find((item) => item.id === slotId);
-      if (slot?.status === "booked") throw new RepositoryError("Nie można usunąć zarezerwowanego terminu.", "SLOT_BOOKED", 409);
+      if (slot?.status === "booked") throw new RepositoryError("A booked appointment cannot be deleted.", "SLOT_BOOKED", 409);
       mechanic.availabilitySlots = mechanic.availabilitySlots.filter((item) => item.id !== slotId);
     }
     await writeDemoStore(store);
@@ -554,7 +554,7 @@ export async function upsertMechanicService(input: AdminServiceInput) {
 
   return withDemoStoreLock(async (store) => {
     const mechanic = store.mechanics.find((item) => item.id === input.mechanicId);
-    if (!mechanic) throw new RepositoryError("Nie znaleziono serwisu.", "NOT_FOUND", 404);
+    if (!mechanic) throw new RepositoryError("The service center was not found.", "NOT_FOUND", 404);
     const existing = input.id ? mechanic.services.find((item) => item.id === input.id) : undefined;
     const service: MechanicService = {
       id: existing?.id ?? randomUUID(),
@@ -584,7 +584,7 @@ export async function deleteMechanicService(mechanicId: string, serviceId: strin
   }
   await withDemoStoreLock(async (store) => {
     const mechanic = store.mechanics.find((item) => item.id === mechanicId);
-    if (!mechanic) throw new RepositoryError("Nie znaleziono serwisu.", "NOT_FOUND", 404);
+    if (!mechanic) throw new RepositoryError("The service center was not found.", "NOT_FOUND", 404);
     mechanic.services = mechanic.services.filter((item) => item.id !== serviceId);
     await writeDemoStore(store);
   });
